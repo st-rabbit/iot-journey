@@ -66,6 +66,8 @@ namespace Microsoft.Practices.IoTJourney.ColdStorage.ConsoleHost
 
             try
             {
+                //TODO: using fixed names causes name collision when more than one instance is created within the processor host.
+                //Consider changing to use Guid instead.
                 processor = await ColdStorageCoordinator.CreateAsync("Console", configuration);
 
                 Console.WriteLine("Running processor");
